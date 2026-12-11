@@ -20,16 +20,30 @@ async function createFileNode(path, createNode, createNodeId, parentNodeId) {
 
 let browser = null
 
-exports.onPreInit = async () => {
-  // Launch a Puppeteer browser at the start of the build.
-  // CI build containers (Cloudflare Workers Builds) run as root, and Chromium
-  // refuses to start as root with its sandbox on. It only ever renders our
-  // own social card HTML, so the sandbox is safe to drop there.
-  const inCI = Boolean(process.env.CI || process.env.WORKERS_CI)
-  browser = await puppeteer.launch({
-    headless: true,
-    args: inCI ? ["--no-sandbox", "--disable-setuid-sandbox"] : [],
-  })
+exports.onPreInit = async ({ reporter }) => {
+  // Launch a Puppeteer browser at the start of the build
+  try {
+    browser = await puppeteer.launch({ headless: true })
+  } catch (e) {
+    if (process.platform !== "linux") throw e
+    // Cloudflare's build image has no root access and lacks the GUI libraries
+    // (ATK, X11, ALSA) that Puppeteer's own Chromium links against, so it
+    // cannot start there. Fall back to a headless-only Chromium build that
+    // needs none of them. It is pinned to 108, the closest release to the
+    // Chromium 105 that Puppeteer 17 targets; bump the two together.
+    reporter.info(
+      `Puppeteer's Chromium did not start (${String(e.message)
+        .split("\n")
+        .slice(0, 2)
+        .join(" ")}). Using @sparticuz/chromium instead.`
+    )
+    const chromium = require("@sparticuz/chromium")
+    browser = await puppeteer.launch({
+      headless: true,
+      executablePath: await chromium.executablePath,
+      args: chromium.args,
+    })
+  }
 }
 
 exports.onPostBuild = async () => {
