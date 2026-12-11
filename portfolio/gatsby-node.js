@@ -26,11 +26,9 @@ exports.onPreInit = async ({ reporter }) => {
     browser = await puppeteer.launch({ headless: true })
   } catch (e) {
     if (process.platform !== "linux") throw e
-    // Cloudflare's build image has no root access and lacks the GUI libraries
-    // (ATK, X11, ALSA) that Puppeteer's own Chromium links against, so it
-    // cannot start there. Fall back to a headless-only Chromium build that
-    // needs none of them. It is pinned to 108, the closest release to the
-    // Chromium 105 that Puppeteer 17 targets; bump the two together.
+    // Cloudflare's build image lacks the GUI libraries Puppeteer's Chromium
+    // needs, with no root to install them. @sparticuz/chromium is pinned near
+    // the Chromium 105 that Puppeteer 17 targets: bump the two together.
     reporter.info(
       `Puppeteer's Chromium did not start (${String(e.message)
         .split("\n")
