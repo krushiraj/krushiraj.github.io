@@ -45,7 +45,7 @@ export const contactItems = [
     title: "StackOverflow",
   },
   {
-    href: "https://krushiraj.github.io/rss.xml",
+    href: "https://krushi.dev/rss.xml",
     icon: faRss,
     title: "RSS",
   },

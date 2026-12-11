@@ -21,8 +21,15 @@ async function createFileNode(path, createNode, createNodeId, parentNodeId) {
 let browser = null
 
 exports.onPreInit = async () => {
-  // Launch a Puppeteer browser at the start of the build
-  browser = await puppeteer.launch({ headless: true })
+  // Launch a Puppeteer browser at the start of the build.
+  // CI build containers (Cloudflare Workers Builds) run as root, and Chromium
+  // refuses to start as root with its sandbox on. It only ever renders our
+  // own social card HTML, so the sandbox is safe to drop there.
+  const inCI = Boolean(process.env.CI || process.env.WORKERS_CI)
+  browser = await puppeteer.launch({
+    headless: true,
+    args: inCI ? ["--no-sandbox", "--disable-setuid-sandbox"] : [],
+  })
 }
 
 exports.onPostBuild = async () => {

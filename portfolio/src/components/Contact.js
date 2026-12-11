@@ -54,7 +54,7 @@ const StyledContactMe = styled.div`
 
 class Resume extends React.Component {
   withPrefix = (variant) => (
-    `https://krushiraj.github.io/KrushiRajTula_Resume${variant}.pdf`
+    `https://krushi.dev/KrushiRajTula_Resume${variant}.pdf`
   )
 
   render() {

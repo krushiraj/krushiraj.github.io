@@ -4,3 +4,4 @@ terminal-app/node_modules
 package-lock.json
 .vscode
 portfolio/public/*
+.cloudflare/

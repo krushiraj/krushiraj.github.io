@@ -1,15 +1,18 @@
 {
   "name": "krushiraj.github.io",
   "version": "1.0.0",
-  "description": "krushiraj portfolio on github pages",
+  "description": "krushiraj portfolio, served from Cloudflare Workers",
+  "packageManager": "yarn@1.22.22",
   "scripts": {
     "copy": "node copy.js",
     "test": "echo \"Error: no test specified\" && exit 1",
-    "install:all": "npm i --force && cd portfolio && npm i --force && cd ../terminal-app && npm i --force",
-    "build": "cd portfolio && npm run build && cd ../terminal-app && npm run build",
+    "install:apps": "yarn --cwd portfolio install --frozen-lockfile && yarn --cwd terminal-app install --frozen-lockfile",
+    "install:all": "yarn install --frozen-lockfile && yarn install:apps",
+    "build": "yarn --cwd portfolio build && yarn --cwd terminal-app build",
     "verify:deployment": "node scripts/verify-deployment.js",
-    "gh-pages": "yarn copy && yarn verify:deployment && cd portfolio && gh-pages -d public -b master --dotfiles -m \"Deploying to master branch\"",
-    "deploy": "npm run install:all && npm run build && npm run copy && npm run gh-pages"
+    "ci:build": "yarn install:apps && yarn build && yarn copy && yarn verify:deployment",
+    "deploy": "cf deploy ./portfolio/public",
+    "deploy:preview": "cf previews deploy ./portfolio/public"
   },
   "repository": {
     "type": "git",
@@ -24,7 +27,7 @@
     "url": "https://github.com/krushiraj/krushiraj.github.io/issues"
   },
   "homepage": "https://github.com/krushiraj/krushiraj.github.io#readme",
-  "dependencies": {
-    "gh-pages": "^2.1.1"
+  "devDependencies": {
+    "cf": "^1.1.0"
   }
 }

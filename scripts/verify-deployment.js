@@ -2,7 +2,7 @@ const fs = require("fs");
 const path = require("path");
 
 const directory = path.resolve(process.argv[2] || path.join(__dirname, "../portfolio/public"));
-const required = ["index.html", "mini-terminal/index.html", ".nojekyll", "KrushiRajTula_Resume.pdf"];
+const required = ["index.html", "404.html", "mini-terminal/index.html", "KrushiRajTula_Resume.pdf"];
 const missing = required.filter((file) => !fs.existsSync(path.join(directory, file)));
 
 if (missing.length) {
@@ -27,4 +27,4 @@ for (const [, asset] of assets) {
   }
 }
 
-console.log("Deployment includes both apps, terminal assets, the resume PDF, and .nojekyll.");
+console.log("Deployment includes both apps, the 404 page, terminal assets, and the resume PDF.");

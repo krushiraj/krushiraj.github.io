@@ -5,7 +5,7 @@ import { colors, fonts } from "../../utils/theme"
 import { contactItems } from "../../utils/commons"
 import { Section, Reveal, media } from "./shared"
 
-const RESUME_URL = "https://krushiraj.github.io/KrushiRajTula_Resume.pdf"
+const RESUME_URL = "https://krushi.dev/KrushiRajTula_Resume.pdf"
 
 const StyledContact = styled.div`
   h3 {

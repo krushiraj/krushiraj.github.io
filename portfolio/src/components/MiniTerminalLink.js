@@ -69,7 +69,7 @@ export default () => {
   return (
     <StyledTerminalLink>
       <p>
-        <a href="https://krushiraj.github.io/mini-terminal/">Mini-Terminal</a>{" "}
+        <a href="https://krushi.dev/mini-terminal/">Mini-Terminal</a>{" "}
         <FontAwesomeIcon
           icon={faTerminal}
           style={{ color: "black", margin: "0 0 0 15px" }}

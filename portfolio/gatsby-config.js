@@ -10,7 +10,7 @@ module.exports = {
     title: `Krushi Raj Tula`,
     author: `Krushi Raj Tula <krushiraj123@gmail.com>`,
     titleTemplate: `%s's portfolio`,
-    siteUrl: `https://krushiraj.github.io`,
+    siteUrl: `https://krushi.dev`,
     image: `/tkrlogo.png`,
     description: `Portfolio of Krushi Raj Tula. Senior full stack engineer who owns a 230M+ document search platform end to end, builds AI agents and developer tools, and is open to remote roles. You can read my writings here.`,
     social: {
@@ -21,8 +21,8 @@ module.exports = {
     },
     organization: {
       name: "Krushi Raj Tula",
-      url: "https://krushiraj.github.io",
-      logo: "https://krushiraj.github.io/tkrlogo.png",
+      url: "https://krushi.dev",
+      logo: "https://krushi.dev/tkrlogo.png",
     },
   },
   plugins: [
@@ -167,7 +167,7 @@ module.exports = {
           }
         }
       `,
-        resolveSiteUrl: () => `https://krushiraj.github.io`,
+        resolveSiteUrl: () => `https://krushi.dev`,
         resolvePages: ({
           allSitePage: { nodes: allPages },
         }) => {

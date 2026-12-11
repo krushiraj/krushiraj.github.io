@@ -62,7 +62,7 @@ const StyledTerminalLink = styled.a`
 
 const TerminalLink = () => (
   <StyledTerminalLink
-    href="https://krushiraj.github.io/mini-terminal/"
+    href="https://krushi.dev/mini-terminal/"
     title="Open Mini-Terminal, a browser terminal I built"
   >
     <span className="prompt">$</span> ./mini-terminal
